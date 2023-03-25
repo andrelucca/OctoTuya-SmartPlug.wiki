@@ -15,7 +15,7 @@ There you'll see the MCU Module version. I found that devices with version 1.1.7
 ![Device Update](DeviceUpdate.png)<br><br>
 ![MCU Version](MCUModuleVersion.png)<br><br>
 
-### About `Device ID` and `Local Key`
+### Important Info About `Device ID` and `Local Key`
 
 The `Device ID` is a very easy info to get, its an open info on the app, just go to the pencil logo and Device Information you'll find the Virtual ID. This ID never changes, you  can remove de device and readd it and it will always be the same.<br>
 The problem comes with the `Local Key`, its a protected information and are only available for development purpuses. And most important, *this information changes*, so if you remove the device for some reason and readd it the `Local Key` will be a different value and you'll have to redo this tutorial steps to obtain the new one.<br><br>

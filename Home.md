@@ -4,4 +4,4 @@ Here you'll find a detailed tutorial on how to obtain the `Device ID` and `Local
 
 ## [How to obtain `Device ID` and `Local Key`](https://github.com/andrelucca/OctoTuya-SmartPlug/wiki/How-to-obtain-Device-ID-and-Local-Key)
 
-## [Configurations and Settings]()
+## [Plugin Configurations and Settings]()

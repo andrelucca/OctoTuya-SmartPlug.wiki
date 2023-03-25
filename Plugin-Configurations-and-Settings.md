@@ -9,9 +9,11 @@ If the installation of the plugin goes correctly after the reboot of Octoprint y
 In the main screen of the plugin configurations you may see a list of the configured Tuya devices (it will always have one) that you can click on the pencil to enter the specific configurations for that device, this configurations are explained below in this Wiki. Because its a list, you can add more than one Tuya device according to your needs. <br><br>
 Beyond the list of the devices you'll see two options `Enable debug logging` that when checked will enable the level Debug of the plugin log, this is very useful when troubleshooting connection issues or any other problems that may occur. The `Enable polling of status` when checked will open a field for typing the amount of minutes between connection checks, the default is 15. This option is very useful because it will make the plugin check its connections with the Tuya device every amount of minutes you've specified. In my tests with this enabled everything worked more reliable because it's constanly checking the device avoiding connection problems due to timeouts.<br><br>
 
-![PluginInitialSettingScreen](settings.png)
+![PluginInitialSettingScreen](settings.png)<br><br>
 
-## Device Settings Screen
+## Device Settings Screen<br><br>
+
+![DeviceSettings](OctoTuyaDeviceEditor.png)<br><br>
 
 To enter the Device Settings Screen just click on the pencil on the left of the devices list. Here's how to use each of the options:
 
@@ -65,4 +67,3 @@ Some users with particular versions of Marlin may experience your print jobs bei
 
 - *Run System Command Before Off*
 <br>When checked will run a OS command on Octoprint before take the Off action. There are no limitations here and you can enter any OS command. It will also show a *Delay* field that like the other options will wait a period of time before executing the command, this field is in seconds.<br><br>
-![DeviceSettings](OctoTuyaDeviceEditor.png)

@@ -21,14 +21,14 @@ To enter the Device Settings Screen just click on the pencil on the left of the 
 - *Label*
 <br>This must be a unique name (if you use more than onde device with the plugin), cannot contain spaces, special character and must be all in capital letters. Its very important to follow this rules because this is the label that will be used with the GCODE comands to turn On/Off the device, and GCODE comands follow the exact same rules. If you use some character in the label that cannot be processed as GCODE the plugin will not find this device, therefore will take no action.<br><br>
 
-- *Icon Class*
-<br>This is the little icon that appears on the Octoprint top bar, this field only accept icons from [FontAwesome](https://fontawesome.com/v5/cheatsheet) so make sure to use one from their website.<br><br>
-
 - *Device ID* and *Local Key*
 <br>This are the two infos you retrieved from Tuya Cloud Services in order to control your device. You should have this info at this point, if not go to this Wiki [page](https://github.com/andrelucca/OctoTuya-SmartPlug/wiki/How-to-obtain-Device-ID-and-Local-Key)<br><br>
 
 - *Smart Outlet Slot*
 <br>Some devices may have more than one Smart Outlet, so you must point witch oulet you want to control. The default will always be the number 1.<br><br>
+
+- *Octoprint top bar Icon*
+<br>This is the little icon that appears on the Octoprint top bar, this field only accept icons from [FontAwesome](https://fontawesome.com/v5/cheatsheet) so make sure to use one from their website.<br><br>
 
 - *Warning Prompt*
 <br>When checked, will always warn you if want to proceed or not when you click the plugin icon (bolt) on the Octoprint top bar. By clicking on the plugin icon it will immediately triggers the On/Off action. This option will not warn if the On/Off action were triggered by a GCODE command.<br><br>

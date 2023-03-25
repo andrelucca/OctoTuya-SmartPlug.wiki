@@ -7,7 +7,7 @@ If the installation of the plugin goes correctly after the reboot of Octoprint y
 ## Initial Settings Screen
 
 In the main screen of the plugin configurations you may see a list of the configured Tuya devices (it will always have one) that you can click on the pencil to enter the specific configurations for that device, this configurations are explained below in this Wiki. Because its a list, you can add more than one Tuya device according to your needs. <br><br>
-Beyond the list of the devices you'll see two options `Enable debug logging.` that when checked will enable the level Debug of the plugin log, this is very useful when troubleshooting connection issues or any other problems that may occur. The `Enable polling of status.` when checked will open a field for typing the amount of minutes between connection checks, the default is 15. This option is very useful because it will make the plugin check its connections with the Tuya device every amount of minutes you've specified. In my tests with this enabled everything worked more reliable because it's constanly checking the device avoiding connection problems due to timeouts.<br><br>
+Beyond the list of the devices you'll see two options `Enable debug logging` that when checked will enable the level Debug of the plugin log, this is very useful when troubleshooting connection issues or any other problems that may occur. The `Enable polling of status` when checked will open a field for typing the amount of minutes between connection checks, the default is 15. This option is very useful because it will make the plugin check its connections with the Tuya device every amount of minutes you've specified. In my tests with this enabled everything worked more reliable because it's constanly checking the device avoiding connection problems due to timeouts.<br><br>
 
 ![PluginInitialSettingScreen](settings.png)
 
@@ -36,17 +36,17 @@ To enter the Device Settings Screen just click on the pencil on the left of the 
 - *Warn While Printing*
 <br>When checked, will only warn you if want to proceed or not when you click the plugin icon (bolt) on the Octoprint bar if the Octoprint is on the Printing status. By clicking on the plugin icon it will immediately triggers the On/Off action. This option will not warn if the On/Off action were triggered by a GCODE command.<br><br>
 
-- *Version 3.3*
+- *Use Protocol 3.3*
 <br>When checked uses the version 3.3 of the Tuya communication protocol. This is a recent version and seems to work way better with a various range of devices. I highly recommend to check this option.<br><br>
 
-- *Auto Connect*
+- *Auto Connect to Printer*
 <br>When checked will force an Auto Connect from Octoprint to your Printer after the power On actions is taken. If checked will also show a numeric field, this is a delay in Seconds that will be introduced prior the Auto Connect action.<br><br>
 
-- *Auto Disconnect*
+- *Auto Disconnect from Printer*
 <br>When checked will force an Auto Disconnect from Octoprint to your Printer before the power Off actions is taken. If checked will also show a numeric field, this is a delay in Seconds that will be introduced prior the Auto Disconnect action.<br><br>
 
-- *Use Countdown Timers*
-<br>When checked will use the built in timer feature of the Tuya Device(check image below), the same one you are able to use in the Tuya/Smart Life app. It has two fields *On Delay Countdown* that will set a timer to turn on the device after the specified period and *Off Delay Countdown* that will set a timer to turn off the device after the specified period. This values are in seconds, and are very useful if your Raspberry is connected in the printer PSU like mine, because if you turn the Tuya Device Off it will immediately cut the Pi power turning it off unsafely (wich is very risky in terms of currupting its SD Card), and if you send an OS command to the Octoprint shutdown safely it will not be able to control the Tuya Device anymore. So setting a timer that is built in the Tuya Device is perfect, because the control of the on/off action is no longer in Octoprint.<br><br>
+- *Use Device Countdown Timers*
+<br>When checked will use the built in timer feature of the Tuya Device(check image below), the same one you are able to use in the Tuya/Smart Life app. It has two fields *On Timer* that will set a timer to turn on the device after the specified period and *Off Timer* that will set a timer to turn off the device after the specified period. This values are in seconds, and are very useful if your Raspberry is connected in the printer PSU like mine, because if you turn the Tuya Device Off it will immediately cut the Pi power turning it off unsafely (wich is very risky in terms of currupting its SD Card), and if you send an OS command to the Octoprint shutdown safely it will not be able to control the Tuya Device anymore. So setting a timer that is built in the Tuya Device is perfect, because the control of the on/off action is no longer in Octoprint.<br><br>
 ![AppTimer](TimerOnApp.png)<br><br>
 
 - *GCODE Trigger*
@@ -59,7 +59,6 @@ This can be added on the start/end of your GCODE files and will be triggered as 
 Some users with particular versions of Marlin may experience your print jobs being marked as failed after using the M81 command even if they are the offcial "Power Off" command of Marlin. To work around this I've tried dozens of different aprouches, but the Octoprint module that make this plugin able to read terminal commands do not acknowlege other commands despite pure GCODE. So searching Marlin documentation I came across the [**G4**](https://marlinfw.org/docs/gcode/G004.html) command, that pauses the queue of commands for a determined period of time. This will be harmless to print status or the printer itself if used with a very low period of time like 1ms and 2ms. So thats what I did:<br>
 **Turn On**: **G4 P1** followed by the *Label* of your device, e.g. **G4 P1 ENDER3**<br>
 **Turn Off**: **G4 P2** followed by the *Label* of your device, e.g. **G4 P1 ENDER3**<br><br>
-If you find a way to use non-GCODE comands to q
 
 - *Run System Command After On*
 <br>When checked will run a OS command on Octoprint after take the On action. There are no limitations here and you can enter any OS command. It will also show a *Delay* field that like the other options will wait a period of time before executing the command, this field is in seconds.<br><br>
